@@ -4,6 +4,8 @@ Claude Code（またはその他のAIコーディングツール）でプロジ�
 
 devnav は、実装に入る前にゴール・ロードマップ・現在地を整理し、セッションが変わっても迷わず続きから開発を再開できるようにする CLI ツールです。
 
+![devnav デモ: init → roadmap → start](./devnav-demo.gif)
+
 ## インストール
 
 ```bash
@@ -98,8 +100,9 @@ X等での告知用に、ターミナル操作のデモGIFを作る場合は以�
 
 収録する操作の流れ（30〜40秒程度に収まる）:
 
-```bash
-mkdir devnav-demo && cd devnav-demo
+```powershell
+mkdir devnav-demo
+cd devnav-demo
 devnav init
 #   プロジェクト名は？            → タスク管理API
 #   何を作りますか？              → シンプルなTODO管理REST API
