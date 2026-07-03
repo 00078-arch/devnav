@@ -87,15 +87,32 @@ npm test        # ユニットテストを実行
 
 ### デモGIFの作成
 
-X等での告知用に、ターミナル操作のデモGIFを作る場合は [asciinema](https://asciinema.org/) + [agg](https://github.com/asciinema/agg) が手軽です。
+X等での告知用に、ターミナル操作のデモGIFを作る場合は以下の手順が手軽です。
+
+- Windows: [ScreenToGif](https://www.screentogif.com/) でターミナルウィンドウを選択して録画 → そのままGIF書き出し
+- macOS/Linux/WSL: [asciinema](https://asciinema.org/) + [agg](https://github.com/asciinema/agg)
+  ```bash
+  asciinema rec devnav-demo.cast   # 録画（Ctrl-Dで終了）
+  agg devnav-demo.cast devnav-demo.gif   # GIFに変換
+  ```
+
+収録する操作の流れ（30〜40秒程度に収まる）:
 
 ```bash
-# 1. 操作を録画（Ctrl-Dで終了）
-asciinema rec devnav-demo.cast
+mkdir devnav-demo && cd devnav-demo
+devnav init
+#   プロジェクト名は？            → タスク管理API
+#   何を作りますか？              → シンプルなTODO管理REST API
+#   誰が使いますか？              → 個人開発者
+#   完成条件は？                  → CRUD一通りが動く
+#   MVPに入れる機能は？           → タスク作成,一覧取得,完了フラグ更新
+#   今回入れない機能は？          → 認証,チーム共有
 
-# 2. GIFに変換
-agg devnav-demo.cast devnav-demo.gif
+devnav roadmap
+devnav start
 ```
+
+`devnav init` 直後に表示される「Claude Codeに貼り付けるプロンプト」と、`devnav start` が前回の続きを要約して出してくれる様子が、devnavの価値（セッションをまたいでも迷わない）を最も端的に伝えられます。
 
 ## ライセンス
 

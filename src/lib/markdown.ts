@@ -5,8 +5,7 @@
 export function extractSection(markdown: string, headingText: string): string {
   const escaped = headingText.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const pattern = new RegExp(
-    `^##\\s+${escaped}\\s*\\n([\\s\\S]*?)(?=\\n##\\s|\\n#\\s|$)`,
-    "m"
+    `(?:^|\\n)##\\s+${escaped}\\s*\\n([\\s\\S]*?)(?=\\n##\\s|\\n#\\s|$)`
   );
   const match = markdown.match(pattern);
   if (!match) {
@@ -27,8 +26,7 @@ export function replaceSection(
 ): string {
   const escaped = headingText.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const pattern = new RegExp(
-    `(^##\\s+${escaped}\\s*\\n)([\\s\\S]*?)(?=\\n##\\s|\\n#\\s|$)`,
-    "m"
+    `((?:^|\\n)##\\s+${escaped}\\s*\\n)([\\s\\S]*?)(?=\\n##\\s|\\n#\\s|$)`
   );
   const trimmedBody = newBody.trim();
   if (pattern.test(markdown)) {
