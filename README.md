@@ -1,0 +1,90 @@
+# devnav
+
+Claude Code（またはその他のAIコーディングツール）でプロジェクトを進めるとき、セッションをまたぐと「何を作っているのか」「今どこまで進んだのか」を見失いがちです。
+
+devnav は、実装に入る前にゴール・ロードマップ・現在地を整理し、セッションが変わっても迷わず続きから開発を再開できるようにする CLI ツールです。
+
+## インストール
+
+```bash
+npm install -g devnav
+```
+
+Node.js 18 以上が必要です。
+
+## 使い方
+
+プロジェクトのルートディレクトリで、以下の順に使います。
+
+### 1. `devnav init`
+
+対話形式でいくつか質問に答えると、`.devnav/` フォルダに以下のファイルが作成されます。
+
+| ファイル | 内容 |
+|---|---|
+| `project.md` | 何を・誰のために・どこまで作るか |
+| `requirements.md` | 要件定義 |
+| `roadmap.md` | フェーズ分けされたロードマップと現在地 |
+| `latest.md` | 現在地のサマリー |
+| `todo.md` | 次にやること・未解決の問題 |
+| `decisions.md` | 設計判断ログ |
+| `issues.md` | 未解決の問題の履歴 |
+| `reports/` | `devnav report` で保存される作業レポート |
+
+実行後、Claude Code にそのまま貼り付けられる開始プロンプトが表示されます。
+
+```bash
+devnav init
+```
+
+### 2. `devnav start`
+
+`latest.md` / `roadmap.md` / `todo.md` の内容を読み込み、「前回の続きから開発してください」という形式のプロンプトを出力します。新しいセッションを始めるときに、これを貼り付けるだけで文脈を復元できます。
+
+```bash
+devnav start
+```
+
+### 3. `devnav roadmap`
+
+現在のロードマップと各フェーズの進捗（完了 / 進行中 / 未着手）を表示します。
+
+```bash
+devnav roadmap
+```
+
+### 4. `devnav report`
+
+作業内容を入力すると、Claude Code 向けの「作業レポート生成プロンプト」を出力します。生成されたレポートを貼り戻すと、`reports/` に保存されると同時に `latest.md` / `todo.md` / `issues.md` / `roadmap.md` が自動更新されます。
+
+```bash
+devnav report
+```
+
+### 5. `devnav export`
+
+要件定義・ロードマップ・現在地・todo をまとめて出力します。別のAIツールに文脈を渡したいときや、他の人に共有したいときに使います。
+
+```bash
+devnav export
+```
+
+## 注意事項
+
+- `init` / `report` は対話式の質問（`inquirer`）を使うため、対話端末（ターミナルを直接開いた状態）でのみ実行できます。CI・パイプ実行・非対話シェルからは実行できません。
+- `roadmap.md` は `devnav init` が生成するフォーマット（`Phase N: タイトル 完了/進行中/未着手`）を前提にパースします。手動で編集して形式が崩れると、該当行は読み取れず警告が表示されます。
+
+## 開発
+
+```bash
+git clone <このリポジトリ>
+cd devnav
+npm install
+npm run build   # dist/ にコンパイル
+npm run dev     # ts-nodeでソースを直接実行
+npm test        # ユニットテストを実行
+```
+
+## ライセンス
+
+MIT
