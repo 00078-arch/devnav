@@ -10,6 +10,15 @@
     "project-management"
   ],
   "license": "MIT",
+  "author": "日トロ <ikdtky0204@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nittoro/devnav.git"
+  },
+  "homepage": "https://github.com/nittoro/devnav#readme",
+  "bugs": {
+    "url": "https://github.com/nittoro/devnav/issues"
+  },
   "bin": {
     "devnav": "dist/index.js"
   },

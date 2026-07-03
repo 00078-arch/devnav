@@ -85,6 +85,18 @@ npm run dev     # ts-nodeでソースを直接実行
 npm test        # ユニットテストを実行
 ```
 
+### デモGIFの作成
+
+X等での告知用に、ターミナル操作のデモGIFを作る場合は [asciinema](https://asciinema.org/) + [agg](https://github.com/asciinema/agg) が手軽です。
+
+```bash
+# 1. 操作を録画（Ctrl-Dで終了）
+asciinema rec devnav-demo.cast
+
+# 2. GIFに変換
+agg devnav-demo.cast devnav-demo.gif
+```
+
 ## ライセンス
 
 MIT
