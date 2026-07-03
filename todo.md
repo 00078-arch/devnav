@@ -13,6 +13,11 @@
 - [ ] Windows実機で`devnav export`を実行し、要件定義・ロードマップ・現在地・todoが1つの出力にまとまるか確認する
 - [ ] Phase 4（chalk視認性向上・エラーハンドリング・README・npmパッケージ化）に着手する
 
+### 要ユーザー対応（AIでは自動化できない作業）
+- [ ] GitHub上に`nittoro/devnav`リポジトリを作成し、`git remote add origin ...` → `git push`（gh CLI未インストールのため要手動）
+- [ ] 実際のデモGIFの録画・README埋め込み（コマンド例は用意済み、録画自体は手元で実施）
+- [ ] `npm login` → `npm publish`（npmアカウントでの実行が必要）
+
 ## 未解決の問題
 
 - 開発サンドボックスがnpmレジストリ（registry.npmjs.org）に接続できず、`npm install`と実行確認ができない。ロジック部分（roadmap.mdのパース、Markdownセクション抽出・置換）はNode標準機能のみで書いたテストコードで検証済み、TypeScriptの構文チェックも`node --experimental-strip-types --check`で全ファイル通過済み。ただし`devnav report`のeditorプロンプト（外部エディタ起動）は実機でしか確認できない。
